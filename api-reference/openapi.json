@@ -1,217 +1,4350 @@
 {
-  "openapi": "3.1.0",
-  "info": {
-    "title": "OpenAPI Plant Store",
-    "description": "A sample API that uses a plant store as an example to demonstrate features in the OpenAPI specification",
-    "license": {
-      "name": "MIT"
-    },
-    "version": "1.0.0"
-  },
-  "servers": [
-    {
-      "url": "http://sandbox.mintlify.com"
-    }
-  ],
-  "security": [
-    {
-      "bearerAuth": []
-    }
-  ],
-  "paths": {
-    "/plants": {
-      "get": {
-        "description": "Returns all plants from the system that the user has access to",
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "The maximum number of results to return",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Plant response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Plant"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Unexpected error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "description": "Creates a new plant in the store",
-        "requestBody": {
-          "description": "Plant to add to the store",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/NewPlant"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "plant response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Plant"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "unexpected error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/plants/{id}": {
-      "delete": {
-        "description": "Deletes a single plant based on the ID supplied",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "ID of plant to delete",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Plant deleted",
-            "content": {}
-          },
-          "400": {
-            "description": "unexpected error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "webhooks": {
-    "/plant/webhook": {
-      "post": {
-        "description": "Information about a new plant added to the store",
-        "requestBody": {
-          "description": "Plant added to the store",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/NewPlant"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Return a 200 status to indicate that the data was received successfully"
-          }
-        }
-      }
-    }
-  },
-  "components": {
-    "schemas": {
-      "Plant": {
-        "required": [
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "description": "The name of the plant",
-            "type": "string"
-          },
-          "tag": {
-            "description": "Tag to specify the type",
-            "type": "string"
-          }
-        }
-      },
-      "NewPlant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Plant"
-          },
-          {
-            "required": [
-              "id"
-            ],
-            "type": "object",
-            "properties": {
-              "id": {
-                "description": "Identification number of the plant",
-                "type": "integer",
-                "format": "int64"
-              }
-            }
-          }
-        ]
-      },
-      "Error": {
-        "required": [
-          "error",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "message": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer"
-      }
-    }
-  }
+	"info": {
+		"_postman_id": "2e20696c-1c72-41b7-a644-1caeb1195ffe",
+		"name": "OpenAPIs - Wthout Onboarding",
+		"description": "API version 1.0",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42622935"
+	},
+	"item": [
+		{
+			"name": "v1",
+			"item": [
+				{
+					"name": "Accounts",
+					"item": [
+						{
+							"name": "list",
+							"item": [
+								{
+									"name": "/v1/Accounts/list",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"accounts",
+												"v1",
+												"Accounts",
+												"list"
+											],
+											"query": [
+												{
+													"key": "clientId",
+													"value": "<integer>"
+												},
+												{
+													"key": "accountId",
+													"value": "<integer>"
+												},
+												{
+													"key": "pageNumber",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"Accounts",
+														"list"
+													],
+													"query": [
+														{
+															"key": "clientId",
+															"value": "<integer>"
+														},
+														{
+															"key": "accountId",
+															"value": "<integer>"
+														},
+														{
+															"key": "pageNumber",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"<integer>\",\n        \"name\": \"<string>\",\n        \"clientId\": \"<string>\",\n        \"number\": \"<string>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"name\": \"<string>\",\n        \"clientId\": \"<string>\",\n        \"number\": \"<string>\"\n      }\n    ],\n    \"totalItemsCount\": \"<integer>\",\n    \"pageNumber\": \"<integer>\",\n    \"pageSize\": \"<integer>\",\n    \"totalPagesNumber\": \"<integer>\",\n    \"hasNextPage\": \"<boolean>\",\n    \"hasPreviousPage\": \"<boolean>\"\n  },\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"Accounts",
+														"list"
+													],
+													"query": [
+														{
+															"key": "clientId",
+															"value": "<integer>"
+														},
+														{
+															"key": "accountId",
+															"value": "<integer>"
+														},
+														{
+															"key": "pageNumber",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\",\n  \"sed_35\": {}\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"Accounts",
+														"list"
+													],
+													"query": [
+														{
+															"key": "clientId",
+															"value": "<integer>"
+														},
+														{
+															"key": "accountId",
+															"value": "<integer>"
+														},
+														{
+															"key": "pageNumber",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\",\n  \"sed_35\": {}\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "BuyingPower",
+							"item": [
+								{
+									"name": "/v1/Accounts/BuyingPower",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/BuyingPower?AccountNumber=<string>&MarketId=<integer>&SymbolCode=<string>",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"accounts",
+												"v1",
+												"Accounts",
+												"BuyingPower"
+											],
+											"query": [
+												{
+													"key": "AccountNumber",
+													"value": "<string>",
+													"description": "(Required) "
+												},
+												{
+													"key": "MarketId",
+													"value": "<integer>",
+													"description": "(Required) "
+												},
+												{
+													"key": "SymbolCode",
+													"value": "<string>"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/BuyingPower?AccountNumber=<string>&MarketId=<integer>&SymbolCode=<string>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"Accounts",
+														"BuyingPower"
+													],
+													"query": [
+														{
+															"key": "AccountNumber",
+															"value": "<string>",
+															"description": "(Required) "
+														},
+														{
+															"key": "MarketId",
+															"value": "<integer>",
+															"description": "(Required) "
+														},
+														{
+															"key": "SymbolCode",
+															"value": "<string>"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"buyingPower\": \"<double>\",\n    \"currencyId\": \"<integer>\",\n    \"cashAccountNumber\": \"<string>\"\n  },\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/BuyingPower?AccountNumber=<string>&MarketId=<integer>&SymbolCode=<string>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"Accounts",
+														"BuyingPower"
+													],
+													"query": [
+														{
+															"key": "AccountNumber",
+															"value": "<string>",
+															"description": "(Required) "
+														},
+														{
+															"key": "MarketId",
+															"value": "<integer>",
+															"description": "(Required) "
+														},
+														{
+															"key": "SymbolCode",
+															"value": "<string>"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\",\n  \"sed_35\": {}\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/BuyingPower?AccountNumber=<string>&MarketId=<integer>&SymbolCode=<string>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"Accounts",
+														"BuyingPower"
+													],
+													"query": [
+														{
+															"key": "AccountNumber",
+															"value": "<string>",
+															"description": "(Required) "
+														},
+														{
+															"key": "MarketId",
+															"value": "<integer>",
+															"description": "(Required) "
+														},
+														{
+															"key": "SymbolCode",
+															"value": "<string>"
+														}
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\",\n  \"sed_35\": {}\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "CashAccounts",
+							"item": [
+								{
+									"name": "list",
+									"item": [
+										{
+											"name": "/v1/Accounts/CashAccounts/list",
+											"request": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/CashAccounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"Accounts",
+														"CashAccounts",
+														"list"
+													],
+													"query": [
+														{
+															"key": "clientId",
+															"value": "<integer>"
+														},
+														{
+															"key": "accountId",
+															"value": "<integer>"
+														},
+														{
+															"key": "pageNumber",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "Successful response",
+													"originalRequest": {
+														"method": "GET",
+														"header": [
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "<API Key>",
+																"description": "Added as a part of security scheme: apikey"
+															}
+														],
+														"url": {
+															"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/CashAccounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+															"host": [
+																"{{Api_BaseURL}}"
+															],
+															"path": [
+																"accounts",
+																"v1",
+																"Accounts",
+																"CashAccounts",
+																"list"
+															],
+															"query": [
+																{
+																	"key": "clientId",
+																	"value": "<integer>"
+																},
+																{
+																	"key": "accountId",
+																	"value": "<integer>"
+																},
+																{
+																	"key": "pageNumber",
+																	"value": "1"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"<integer>\",\n        \"number\": \"<string>\",\n        \"name\": \"<string>\",\n        \"currencyId\": \"<string>\"\n      },\n      {\n        \"id\": \"<integer>\",\n        \"number\": \"<string>\",\n        \"name\": \"<string>\",\n        \"currencyId\": \"<string>\"\n      }\n    ],\n    \"totalItemsCount\": \"<integer>\",\n    \"pageNumber\": \"<integer>\",\n    \"pageSize\": \"<integer>\",\n    \"totalPagesNumber\": \"<integer>\",\n    \"hasNextPage\": \"<boolean>\",\n    \"hasPreviousPage\": \"<boolean>\"\n  },\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+												},
+												{
+													"name": "Bad Request - Example",
+													"originalRequest": {
+														"method": "GET",
+														"header": [
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "<API Key>",
+																"description": "Added as a part of security scheme: apikey"
+															}
+														],
+														"url": {
+															"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/CashAccounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+															"host": [
+																"{{Api_BaseURL}}"
+															],
+															"path": [
+																"accounts",
+																"v1",
+																"Accounts",
+																"CashAccounts",
+																"list"
+															],
+															"query": [
+																{
+																	"key": "clientId",
+																	"value": "<integer>"
+																},
+																{
+																	"key": "accountId",
+																	"value": "<integer>"
+																},
+																{
+																	"key": "pageNumber",
+																	"value": "1"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\",\n  \"sed_35\": {}\n}"
+												},
+												{
+													"name": "Unauthorized - Example",
+													"originalRequest": {
+														"method": "GET",
+														"header": [
+															{
+																"key": "Accept",
+																"value": "application/json"
+															},
+															{
+																"key": "Authorization",
+																"value": "<API Key>",
+																"description": "Added as a part of security scheme: apikey"
+															}
+														],
+														"url": {
+															"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/CashAccounts/list?clientId=<integer>&accountId=<integer>&pageNumber=1",
+															"host": [
+																"{{Api_BaseURL}}"
+															],
+															"path": [
+																"accounts",
+																"v1",
+																"Accounts",
+																"CashAccounts",
+																"list"
+															],
+															"query": [
+																{
+																	"key": "clientId",
+																	"value": "<integer>"
+																},
+																{
+																	"key": "accountId",
+																	"value": "<integer>"
+																},
+																{
+																	"key": "pageNumber",
+																	"value": "1"
+																}
+															]
+														}
+													},
+													"status": "Unauthorized",
+													"code": 401,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\",\n  \"sed_35\": {}\n}"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "OmnibusAccount",
+							"item": [
+								{
+									"name": "Withdrawal",
+									"item": [
+										{
+											"name": "/v1/OmnibusAccount/Withdrawal",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"accountNumber\": \"<string>\",\r\n  \"amount\": \"<string>\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/OmnibusAccount/Withdrawal",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"OmnibusAccount",
+														"Withdrawal"
+													]
+												}
+											},
+											"response": []
+										}
+									]
+								},
+								{
+									"name": "Deposit",
+									"item": [
+										{
+											"name": "/v1/OmnibusAccount/Withdrawal",
+											"request": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"accountNumber\": \"<string>\",\r\n  \"amount\": \"<string>\"\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/accounts/v1/OmnibusAccount/Deposit",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"accounts",
+														"v1",
+														"OmnibusAccount",
+														"Deposit"
+													]
+												}
+											},
+											"response": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Positions",
+							"item": [
+								{
+									"name": "/v1/Accounts/Positions",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/Positions?AccountNumber=<integer>&CurrencyId=<integer>",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"accounts",
+												"v1",
+												"Accounts",
+												"Positions"
+											],
+											"query": [
+												{
+													"key": "AccountNumber",
+													"value": "<integer>"
+												},
+												{
+													"key": "CurrencyId",
+													"value": "<integer>"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Portfolio-Performance",
+							"item": [
+								{
+									"name": "/v1/Accounts/Portfolio-Performance",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/Portfolio-Performance?AccountNumber=<integer>&Year=<integer>",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"accounts",
+												"v1",
+												"Accounts",
+												"Portfolio-Performance"
+											],
+											"query": [
+												{
+													"key": "AccountNumber",
+													"value": "<integer>"
+												},
+												{
+													"key": "Year",
+													"value": "<integer>"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "CashPosition",
+							"item": [
+								{
+									"name": "v1/Accounts/CashPosition",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg3NTg1QUMwRDkwQjQwM0QyN0UyOTA3RkVFM0UwNzVEIiwidHlwIjoiYXQrand0In0.eyJuYmYiOjE3NDcxNDMwMDksImV4cCI6MTc0NzE0NjYwOSwiaXNzIjoiaHR0cDovLzEwLjExLjgwLjY2L2F1dGgiLCJjbGllbnRfaWQiOiJBYnlhbiIsImp0aSI6IkQ5QTAzNEEwRjA1QjJBRDRERUFDOUY0RTg5REI4ODQ4IiwiaWF0IjoxNzQ3MTQzMDA5LCJzY29wZSI6WyJBY2NvdW50cyIsIk9yZGVycyJdfQ.O-xb9uh0bjBszp9jIRv1o5a6r_n9FjH88eys_1MhcHYNHqVv-vKP5UEGdoNHTzQeWt4zBmr9xfYnPUHIdT_ehI5-MtB2vIHdAUs2wmMPZhMeneS67_cdGZ6sA_gqh6S3Ik6Y2M7BbA6YkhBlNMwxQ8ljUIzjEG-h2riGXTiiUqjhbTb2lFCa87mlJXul9ng8W82MM5Kpc5qym3fb4M-georS7WtFH9KuoYDkXjDG7QYfNHt4J4-6JId1SOkRwIo8Rkg6zit3TNaME31FD6atuLxr73m2QLjYa_zKnr26YWKz_-fLBSEuaw3ZHexmBGRUAMOe53JAg5F-BkP4VB37XA"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"accountNumber\": \"<string>\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/accounts/v1/Accounts/CashPosition",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"accounts",
+												"v1",
+												"Accounts",
+												"CashPosition"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Orders",
+					"item": [
+						{
+							"name": "Place",
+							"item": [
+								{
+									"name": "/v1/Orders/Place",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"externalOrderId\": \"<string>\",\n    \"accountNumber\": \"<integer>\",\n    \"marketId\": \"<string>\",\n    \"symbolCode\": \"<string>\",\n    \"sideId\": \"<integer>\",\n    \"orderTypeId\": \"<integer>\",\n    \"discloseQuantity\": \"<integer>\",\n    \"quantity\": \"<integer>\",\n    \"price\": \"<integer>\",\n    \"tiffTypeId\": \"<integer>\",\n    \"expiryDate\": \"<dateTime>\",\n    \"minQuantity\": \"<integer>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/Place",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"Place"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"accountNumber\": \"<integer>\",\n  \"marketId\": \"<integer>\",\n  \"symbolCode\": \"<string>\",\n  \"sideId\": \"<integer>\",\n  \"orderTypeId\": \"<integer>\",\n  \"discloseQuantity\": \"<integer>\",\n  \"quantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"tiffTypeId\": \"<integer>\",\n  \"expiryDate\": \"<dateTime>\",\n  \"minQuantity\": \"<integer>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/Place",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"Place"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"orderNumber\": \"<integer>\"\n  },\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"accountNumber\": \"<integer>\",\n  \"marketId\": \"<integer>\",\n  \"symbolCode\": \"<string>\",\n  \"sideId\": \"<integer>\",\n  \"orderTypeId\": \"<integer>\",\n  \"discloseQuantity\": \"<integer>\",\n  \"quantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"tiffTypeId\": \"<integer>\",\n  \"expiryDate\": \"<dateTime>\",\n  \"minQuantity\": \"<integer>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/Place",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"Place"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"accountNumber\": \"<integer>\",\n  \"marketId\": \"<integer>\",\n  \"symbolCode\": \"<string>\",\n  \"sideId\": \"<integer>\",\n  \"orderTypeId\": \"<integer>\",\n  \"discloseQuantity\": \"<integer>\",\n  \"quantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"tiffTypeId\": \"<integer>\",\n  \"expiryDate\": \"<dateTime>\",\n  \"minQuantity\": \"<integer>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/Place",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"Place"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "/v1/Orders/Place",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n    \"externalOrderId\": 1000000,\n    \"accountNumber\": 99,\n    \"marketId\": \"2230\",\n    \"symbolCode\": \"1\",\n    \"sideId\": 1,\n    \"orderTypeId\": 5,\n    \"discloseQuantity\": 0,\n    \"quantity\": 1,\n    \"price\": 8,\n    \"tiffTypeId\": 1\n    //\"expiryDate\": \"<dateTime>\",\n   // \"minQuantity\": \"<integer>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/Place",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"Place"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Server",
+													"value": "nginx/1.20.1"
+												},
+												{
+													"key": "Date",
+													"value": "Mon, 16 Jun 2025 08:46:04 GMT"
+												},
+												{
+													"key": "Content-Type",
+													"value": "application/json; charset=utf-8"
+												},
+												{
+													"key": "Transfer-Encoding",
+													"value": "chunked"
+												},
+												{
+													"key": "Connection",
+													"value": "keep-alive"
+												},
+												{
+													"key": "api-supported-versions",
+													"value": "1.0"
+												}
+											],
+											"cookie": [],
+											"body": "{\n    \"data\": 0,\n    \"isSuccess\": false,\n    \"message\": \"Unauthorized Access\",\n    \"statusCode\": 401\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "preconfirm-modify",
+							"item": [
+								{
+									"name": "/v1/Orders/preconfirm-modify",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"orderId\": \"<integer>\",\n  \"accountNumber\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/preconfirm-modify",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"preconfirm-modify"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"orderId\": \"<integer>\",\n  \"accountNumber\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/preconfirm-modify",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"preconfirm-modify"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"estimatedFeeInInstrumentCcy\": \"<double>\",\n    \"estimatedAmtInInstrumentCcy\": \"<double>\",\n    \"instrumentCcy\": \"<string>\",\n    \"estimatedAmtInAccountCcy\": \"<double>\",\n    \"blockAmtAccountCcy\": \"<double>\",\n    \"accountCcy\": \"<string>\",\n    \"warningMessageEN\": \"<string>\",\n    \"warningMessageAR\": \"<string>\",\n    \"warningMessage\": \"<string>\",\n    \"vatAmount\": \"<double>\",\n    \"vatAmountEqu\": \"<double>\",\n    \"vatIdNo\": \"<string>\",\n    \"accruedAmount\": \"<double>\",\n    \"amount\": \"<double>\"\n  },\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"orderId\": \"<integer>\",\n  \"accountNumber\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/preconfirm-modify",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"preconfirm-modify"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"orderId\": \"<integer>\",\n  \"accountNumber\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/preconfirm-modify",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"preconfirm-modify"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "modify",
+							"item": [
+								{
+									"name": "/v1/Orders/modify",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"accountNumber\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"orderId\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/modify",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"modify"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"accountNumber\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"orderId\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/modify",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"modify"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"changeOrderNumber\": \"<integer>\"\n  },\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"accountNumber\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"orderId\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/modify",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"modify"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"accountNumber\": \"<integer>\",\n  \"newQuantity\": \"<integer>\",\n  \"orderId\": \"<integer>\",\n  \"disclosedQuantity\": \"<integer>\",\n  \"price\": \"<double>\",\n  \"validTillDate\": \"<dateTime>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/modify",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"modify"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Cancel",
+							"item": [
+								{
+									"name": "/v1/Orders/cancel",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"orderId\": 3,\r\n  \"accountNumber\":1870305\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/cancel",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"cancel"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "details",
+							"item": [
+								{
+									"name": "/v1/Orders/details",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/details?orderId=<integer>&accountNumber=<integer>",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"details"
+											],
+											"query": [
+												{
+													"key": "orderId",
+													"value": "<integer>"
+												},
+												{
+													"key": "accountNumber",
+													"value": "<integer>"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Outstanding",
+							"item": [
+								{
+									"name": "/v1/Orders/Outstanding",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"accountNumber\": 1870305,\r\n  \"marketId\": 99,\r\n  \"statusId\": 0,\r\n  \"classId\": 0,\r\n  \"sideId\": 1,\r\n  \"symbolCode\": null,\r\n  \"pageNumber\": 10\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/Outstanding",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"Outstanding"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "/v1/Orders/Outstanding",
+											"originalRequest": {
+												"method": "POST",
+												"header": [],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"accountNumber\":1870305,\r\n  \"marketId\":99,\r\n  \"statusId\":1,\r\n  \"classId\":0,\r\n  \"sideId\":1,\r\n  \"symbolCode\":null,\r\n  \"pageNumber\":10\r\n}",
+													"options": {
+														"raw": {
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{Api_BaseURL}}/orders/v1/Orders/Outstanding",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"orders",
+														"v1",
+														"Orders",
+														"Outstanding"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Server",
+													"value": "nginx/1.20.1"
+												},
+												{
+													"key": "Date",
+													"value": "Tue, 25 Mar 2025 12:34:34 GMT"
+												},
+												{
+													"key": "Content-Type",
+													"value": "application/json; charset=utf-8"
+												},
+												{
+													"key": "Transfer-Encoding",
+													"value": "chunked"
+												},
+												{
+													"key": "Connection",
+													"value": "keep-alive"
+												},
+												{
+													"key": "api-supported-versions",
+													"value": "1.0"
+												}
+											],
+											"cookie": [],
+											"body": "{\n    \"data\": {\n        \"orderInfoList\": [\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            },\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            },\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            },\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            },\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            },\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            },\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            },\n            {\n                \"orderDate\": \"2025-03-25T00:00:00\",\n                \"orderId\": 9,\n                \"sideId\": 1,\n                \"isBuy\": true,\n                \"price\": 4.5,\n                \"symbolCode\": \"1020\",\n                \"currencyId\": 1,\n                \"quantity\": 3,\n                \"filledQuantity\": 0,\n                \"remainingQuantity\": 3,\n                \"exchangeCode\": null,\n                \"assetTypeId\": 0,\n                \"tiffTypeId\": 1,\n                \"expiryDate\": null,\n                \"statusId\": 9,\n                \"portfolioNumber\": 1870305,\n                \"averagePrice\": 0,\n                \"discloseQuantity\": 0,\n                \"canCancelOrder\": true,\n                \"canEditOrder\": true,\n                \"canRevokeOrder\": false,\n                \"canLinkOrder\": true,\n                \"isLimit\": true,\n                \"isMarket\": false,\n                \"netAmount\": 0,\n                \"orderTypeId\": 5,\n                \"marketId\": 99\n            }\n        ]\n    },\n    \"isSuccess\": true,\n    \"message\": null,\n    \"statusCode\": 0\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "preconfirm",
+							"item": [
+								{
+									"name": "/v1/Orders/preconfirm",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"accountNumber\": \"<integer>\",\r\n  \"marketId\": \"<integer>\",\r\n  \"symbolCode\": \"<string>\",\r\n  \"sideId\": \"<integer>\",\r\n  \"orderTypeId\": \"<integer>\",\r\n  \"discloseQuantity\": \"<integer>\",\r\n  \"quantity\": \"<integer>\",\r\n  \"price\": \"<double>\",\r\n  \"tiffTypeId\": \"<integer>\",\r\n  \"expiryDate\": \"<DateTime>\",\r\n  \"minQuantity\": \"<integer>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/preconfirm",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"preconfirm"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "History",
+							"item": [
+								{
+									"name": "/v1/Orders/History",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"accountNumber\": \"<integer>\",\r\n    \"marketId\": \"<integer>\",\r\n    \"statusId\": \"<integer>\",\r\n    \"classId\": \"<integer>\",\r\n    \"sideId\": \"<integer>\",\r\n    \"symbolCode\": \"<string>\",\r\n    \"fromDate\": \"<DateTime>\",\r\n    \"toDate\": \"<DateTime>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/orders/v1/Orders/History",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"orders",
+												"v1",
+												"Orders",
+												"History"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Assets",
+					"item": [
+						{
+							"name": "markets",
+							"item": [
+								{
+									"name": "/v1/Assets/markets",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Assets/markets",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Assets",
+												"markets"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/markets",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"markets"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"marketId\": \"<integer>\",\n      \"name\": \"<string>\",\n      \"currencyID\": \"<integer>\",\n      \"settlementDays\": \"<integer>\",\n      \"gtdMaxDays\": \"<integer>\",\n      \"classId\": \"<integer>\",\n      \"minDisclosedQty\": \"<integer>\",\n      \"priceDecimalPlaces\": \"<integer>\",\n      \"ticks\": [\n        {\n          \"tickSize\": \"<double>\",\n          \"bandValLow\": \"<double>\",\n          \"bandValUpp\": \"<double>\"\n        },\n        {\n          \"tickSize\": \"<double>\",\n          \"bandValLow\": \"<double>\",\n          \"bandValUpp\": \"<double>\"\n        }\n      ],\n      \"orderTypes\": [\n        \"<integer>\",\n        \"<integer>\"\n      ]\n    },\n    {\n      \"marketId\": \"<integer>\",\n      \"name\": \"<string>\",\n      \"currencyID\": \"<integer>\",\n      \"settlementDays\": \"<integer>\",\n      \"gtdMaxDays\": \"<integer>\",\n      \"classId\": \"<integer>\",\n      \"minDisclosedQty\": \"<integer>\",\n      \"priceDecimalPlaces\": \"<integer>\",\n      \"ticks\": [\n        {\n          \"tickSize\": \"<double>\",\n          \"bandValLow\": \"<double>\",\n          \"bandValUpp\": \"<double>\"\n        },\n        {\n          \"tickSize\": \"<double>\",\n          \"bandValLow\": \"<double>\",\n          \"bandValUpp\": \"<double>\"\n        }\n      ],\n      \"orderTypes\": [\n        \"<integer>\",\n        \"<integer>\"\n      ]\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/markets",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"markets"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/markets",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"markets"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "class",
+							"item": [
+								{
+									"name": "/v1/Assets/class",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Assets/class?classIds=<integer>&classIds=<integer>",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Assets",
+												"class"
+											],
+											"query": [
+												{
+													"key": "classIds",
+													"value": "<integer>"
+												},
+												{
+													"key": "classIds",
+													"value": "<integer>"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/class?classIds=<integer>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"class"
+													],
+													"query": [
+														{
+															"key": "classIds",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/class?classIds=<integer>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"class"
+													],
+													"query": [
+														{
+															"key": "classIds",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/class?classIds=<integer>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"class"
+													],
+													"query": [
+														{
+															"key": "classIds",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "symbols",
+							"item": [
+								{
+									"name": "/v1/Assets/symbols",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Assets/symbols?marketId=<integer>&isin=<string>&symbolCode=<string>&name=<string>&classId=<integer>&currencyId=<integer>&pageNumber=1",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Assets",
+												"symbols"
+											],
+											"query": [
+												{
+													"key": "marketId",
+													"value": "<integer>"
+												},
+												{
+													"key": "isin",
+													"value": "<string>"
+												},
+												{
+													"key": "symbolCode",
+													"value": "<string>"
+												},
+												{
+													"key": "name",
+													"value": "<string>"
+												},
+												{
+													"key": "classId",
+													"value": "<integer>"
+												},
+												{
+													"key": "currencyId",
+													"value": "<integer>"
+												},
+												{
+													"key": "pageNumber",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/symbols?marketId=<integer>&isin=<string>&symbolCode=<string>&name=<string>&classId=<integer>&currencyId=<integer>&pageNumber=1",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"symbols"
+													],
+													"query": [
+														{
+															"key": "marketId",
+															"value": "<integer>"
+														},
+														{
+															"key": "isin",
+															"value": "<string>"
+														},
+														{
+															"key": "symbolCode",
+															"value": "<string>"
+														},
+														{
+															"key": "name",
+															"value": "<string>"
+														},
+														{
+															"key": "classId",
+															"value": "<integer>"
+														},
+														{
+															"key": "currencyId",
+															"value": "<integer>"
+														},
+														{
+															"key": "pageNumber",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"marketId\": \"<integer>\",\n      \"isin\": \"<string>\",\n      \"symbolCode\": \"<string>\",\n      \"name\": \"<string>\",\n      \"classId\": \"<integer>\",\n      \"currencyId\": \"<integer>\"\n    },\n    {\n      \"marketId\": \"<integer>\",\n      \"isin\": \"<string>\",\n      \"symbolCode\": \"<string>\",\n      \"name\": \"<string>\",\n      \"classId\": \"<integer>\",\n      \"currencyId\": \"<integer>\"\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/symbols?marketId=<integer>&isin=<string>&symbolCode=<string>&name=<string>&classId=<integer>&currencyId=<integer>&pageNumber=1",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"symbols"
+													],
+													"query": [
+														{
+															"key": "marketId",
+															"value": "<integer>"
+														},
+														{
+															"key": "isin",
+															"value": "<string>"
+														},
+														{
+															"key": "symbolCode",
+															"value": "<string>"
+														},
+														{
+															"key": "name",
+															"value": "<string>"
+														},
+														{
+															"key": "classId",
+															"value": "<integer>"
+														},
+														{
+															"key": "currencyId",
+															"value": "<integer>"
+														},
+														{
+															"key": "pageNumber",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/symbols?marketId=<integer>&isin=<string>&symbolCode=<string>&name=<string>&classId=<integer>&currencyId=<integer>&pageNumber=1",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"symbols"
+													],
+													"query": [
+														{
+															"key": "marketId",
+															"value": "<integer>"
+														},
+														{
+															"key": "isin",
+															"value": "<string>"
+														},
+														{
+															"key": "symbolCode",
+															"value": "<string>"
+														},
+														{
+															"key": "name",
+															"value": "<string>"
+														},
+														{
+															"key": "classId",
+															"value": "<integer>"
+														},
+														{
+															"key": "currencyId",
+															"value": "<integer>"
+														},
+														{
+															"key": "pageNumber",
+															"value": "1"
+														}
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "ordertypes",
+							"item": [
+								{
+									"name": "/v1/Assets/ordertypes",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Assets/ordertypes?marketID=99&classID=7",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Assets",
+												"ordertypes"
+											],
+											"query": [
+												{
+													"key": "marketID",
+													"value": "99"
+												},
+												{
+													"key": "classID",
+													"value": "7"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/ordertypes?marketID=<integer>&classID=<integer>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"ordertypes"
+													],
+													"query": [
+														{
+															"key": "marketID",
+															"value": "<integer>"
+														},
+														{
+															"key": "classID",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\",\n      \"isMarket\": \"<boolean>\",\n      \"isLimit\": \"<boolean>\",\n      \"tiffTypes\": [\n        {\n          \"id\": \"<integer>\",\n          \"name\": \"<string>\",\n          \"enableExpiryDate\": \"<boolean>\",\n          \"disclosedEnabled\": \"<boolean>\"\n        },\n        {\n          \"id\": \"<integer>\",\n          \"name\": \"<string>\",\n          \"enableExpiryDate\": \"<boolean>\",\n          \"disclosedEnabled\": \"<boolean>\"\n        }\n      ]\n    },\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\",\n      \"isMarket\": \"<boolean>\",\n      \"isLimit\": \"<boolean>\",\n      \"tiffTypes\": [\n        {\n          \"id\": \"<integer>\",\n          \"name\": \"<string>\",\n          \"enableExpiryDate\": \"<boolean>\",\n          \"disclosedEnabled\": \"<boolean>\"\n        },\n        {\n          \"id\": \"<integer>\",\n          \"name\": \"<string>\",\n          \"enableExpiryDate\": \"<boolean>\",\n          \"disclosedEnabled\": \"<boolean>\"\n        }\n      ]\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/ordertypes?marketID=<integer>&classID=<integer>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"ordertypes"
+													],
+													"query": [
+														{
+															"key": "marketID",
+															"value": "<integer>"
+														},
+														{
+															"key": "classID",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Assets/ordertypes?marketID=<integer>&classID=<integer>",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Assets",
+														"ordertypes"
+													],
+													"query": [
+														{
+															"key": "marketID",
+															"value": "<integer>"
+														},
+														{
+															"key": "classID",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Lookups",
+					"item": [
+						{
+							"name": "Currencies",
+							"item": [
+								{
+									"name": "/v1/Lookups/Currencies",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IkJBNjM3NzQ1ODQzQ0VBMzlCMzY5QTgwOUZEQTJGRUUxN0Y5N0EyRjhSUzI1NiIsInR5cCI6ImF0K2p3dCIsIng1dCI6InVtTjNSWVE4NmptemFhZ0pfYUwtNFgtWG92ZyJ9.eyJuYmYiOjE3NDAzOTkxMTUsImV4cCI6MTc0MDQwMjcxNSwiaXNzIjoiaHR0cHM6Ly9hcGktc2FuZGJveC5kZXJheWFoLmNvbSIsImNsaWVudF9pZCI6Ik5vdmFBcGlzIiwianRpIjoiRUIxQjVFOTgzODZDNTI0OTRCQTdERkI5MzBGRjVGNDkiLCJpYXQiOjE3NDAzOTkxMTUsInNjb3BlIjpbIk5vdmEuQVBJcyJdfQ.oxgHXb4nlIXWvdY3XvRFMWcTQ7aHZRmEebuG9ng0qAFsIF1RJudcv2elBUoEDz1LAUQ7zvLYW2VbrGWfl0fgAVcOQV7YIzE4Q8YTgA_5BiCaWkO6y5hFkHE2Jf-tyz7wOZhAQX3uw4ItflFHk87noH0FVlNMLEg-jV7B-FSt_BLBQED6bwqw3bcYOuqExMs1rg6EMhBMt7ZrJhl7SL20KIRwFkNDVBMXIQGGKaTEWddsv17u-axH3e5Vhp8IxnZxhXPvKc4jPLKyu_BH39BGhAf1okdKWvAjrWoVAbtSr3d85CFjKzVR3BEOf55UGPIFtQYV2aLJdLcCIaHbUXwmTA",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "http://87.101.222.139/lookups/v1/Lookups/Currencies",
+											"protocol": "http",
+											"host": [
+												"87",
+												"101",
+												"222",
+												"139"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Currencies"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Currencies",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Currencies"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"code\": \"<string>\",\n      \"name\": \"<string>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"code\": \"<string>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Currencies",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Currencies"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Currencies",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Currencies"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Order-Status-Group",
+							"item": [
+								{
+									"name": "/v1/Lookups/Order-Status-Group",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status-Group",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Order-Status-Group"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Order-Status",
+							"item": [
+								{
+									"name": "/v1/Lookups/Order-Status",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Order-Status"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Order-Status-Group",
+							"item": [
+								{
+									"name": "/v1/Lookups/Order-Status-Group",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status-Group",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Order-Status-Group"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Status",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Order-Status"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Trade-Actions",
+							"item": [
+								{
+									"name": "/v1/Lookups/Trade-Actions",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Trade-Actions",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Trade-Actions"
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Successful response",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Trade-Actions",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Trade-Actions"
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    },\n    {\n      \"id\": \"<integer>\",\n      \"name\": \"<string>\"\n    }\n  ],\n  \"isSuccess\": \"<boolean>\",\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Trade-Actions",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Trade-Actions"
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										},
+										{
+											"name": "Unauthorized - Example",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "<API Key>",
+														"description": "Added as a part of security scheme: apikey"
+													}
+												],
+												"url": {
+													"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Trade-Actions",
+													"host": [
+														"{{Api_BaseURL}}"
+													],
+													"path": [
+														"lookups",
+														"v1",
+														"Lookups",
+														"Trade-Actions"
+													]
+												}
+											},
+											"status": "Unauthorized",
+											"code": 401,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"type\": \"<string>\",\n  \"title\": \"<string>\",\n  \"status\": \"<integer>\",\n  \"detail\": \"<string>\",\n  \"instance\": \"<string>\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Education-Levels",
+							"item": [
+								{
+									"name": "/v1/Lookups/Trade-Actions",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Trade-Actions",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Trade-Actions"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Id-Types",
+							"item": [
+								{
+									"name": "/v1/Lookups/Id-Types",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Id-Types",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Id-Types"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Personal-Titles",
+							"item": [
+								{
+									"name": "/v1/Lookups/Personal-Titles",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Personal-Titles",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Personal-Titles"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Marital-Statuses",
+							"item": [
+								{
+									"name": "/v1/Lookups/Material-Statuses",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Marital-Statuses",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Marital-Statuses"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Countries",
+							"item": [
+								{
+									"name": "/v1/Lookups/Countries",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Countries",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Countries"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Employee-Industries",
+							"item": [
+								{
+									"name": "/v1/Lookups/Employee-Industries",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Employee-Industries",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Employee-Industries"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Employment-Positions",
+							"item": [
+								{
+									"name": "/v1/Lookups/Employment-Positions",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Employment-Positions",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Employment-Positions"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "DateTypes",
+							"item": [
+								{
+									"name": "/v1/Lookups/DateTypes",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/DateTypes",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"DateTypes"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Gender",
+							"item": [
+								{
+									"name": "/v1/Lookups/Gender",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Genders",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Genders"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Knowledge-Levels",
+							"item": [
+								{
+									"name": "/v1/Lookups/Knowledge-Levels",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Knowledge-Levels",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Knowledge-Levels"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Risk-Appetites",
+							"item": [
+								{
+									"name": "/v1/Lookups/Risk-Appetites",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Risk-Appetites",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Risk-Appetites"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Order-Sides",
+							"item": [
+								{
+									"name": "/v1/Lookups/Order-Sides",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Sides",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Order-Sides"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Order-Types",
+							"item": [
+								{
+									"name": "/v1/Lookups/Order-Types",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-Types",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Order-Types"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Order-TiffTypes",
+							"item": [
+								{
+									"name": "v1/Lookups/Order-TiffTypes",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Order-TiffTypes",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Order-TiffTypes"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Rejection-Reasons",
+							"item": [
+								{
+									"name": "v1/Lookups/RejectionReasons",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/RejectionReasons",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"RejectionReasons"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Fund-Order-Status",
+							"item": [
+								{
+									"name": "v1/Lookups/Fund-Order-Status",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Fund-Order-Status",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Fund-Order-Status"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Fund-Status",
+							"item": [
+								{
+									"name": "v1/Lookups/Fund-Status",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Fund-Status",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Fund-Status"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Fund-Risk-Rate",
+							"item": [
+								{
+									"name": "v1/Lookups/Fund-Risk-Rate",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Fund-Risk-Rate",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Fund-Risk-Rate"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Investment-Risk-Profiles",
+							"item": [
+								{
+									"name": "v1/Lookups/Investment-Risk-Profiles",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Investment-Risk-Profiles",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Investment-Risk-Profiles"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Fund-Order-Activity-Types",
+							"item": [
+								{
+									"name": "v1/Lookups/Fund-Order-Activity-Types",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Fund-Order-Activity-Types",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Fund-Order-Activity-Types"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Fund-Order-History-Types",
+							"item": [
+								{
+									"name": "v1/Lookups/Fund-Order-History-Types",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{Api_BaseURL}}/lookups/v1/Lookups/Fund-Order-History-Types",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Fund-Order-History-Types"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Employee-Status",
+							"item": [
+								{
+									"name": "/v1/Lookups/Employee-Status",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg3NTg1QUMwRDkwQjQwM0QyN0UyOTA3RkVFM0UwNzVEIiwidHlwIjoiYXQrand0In0.eyJuYmYiOjE3NDg4NzMxNzUsImV4cCI6MTc0ODg3Njc3NSwiaXNzIjoiaHR0cDovLzEwLjExLjgwLjY2L2F1dGgiLCJjbGllbnRfaWQiOiJBbHBhY2EiLCJqdGkiOiIwMUVFNkQ4Qjg0RDFDNjJFNEJGRUQ2NjBCOUE2QzFERiIsImlhdCI6MTc0ODg3MzE3NSwic2NvcGUiOlsiQWNjb3VudHMiLCJDbGllbnRzIiwiQ2xpZW50cy5PbmJvYXJkaW5nIiwiT3JkZXJzIl19.d6hBKqGFuHmFJW_83i1gpVZEmizAHonXBy8-mtXGUEStC_d8TaHKpWkwqThljI6fnsw55g8j_EN4mGOvue-Xsepyl6D0VTJnzlVA56nZM4eZA9pfOB1Bj915Bum8nRYI6OBCd6CdykYTxaEt3vMeVU1dWA8NjZ0f1l6W8-UUILC20DdDwp_CDdrji5BB4NtgZ5oSxd626AVyaTPNh7h55Lu1erkeEKTLg5wpkV8rH-UIR0On2isZaNeZYf-5IK3ZXWEuPbeUCKGaQblsGghUZ3yJPAAVWLDvlWh0NYeI9GPTeyEVKrNslmh7YKFN1TQIykJApvR53odH96Mn_l4GkA"
+											}
+										],
+										"url": {
+											"raw": "{{Auth_BaseURL}}/lookups/v1/Lookups/Employee-Status",
+											"host": [
+												"{{Auth_BaseURL}}"
+											],
+											"path": [
+												"lookups",
+												"v1",
+												"Lookups",
+												"Employee-Status"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Investments",
+					"item": [
+						{
+							"name": "Positions",
+							"item": [
+								{
+									"name": "/v1/Funds/Positions",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"portfolioNumber\": \"<integer>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/Positions",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"Positions"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Details",
+							"item": [
+								{
+									"name": "/v1/Funds/Details",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"portfolioNumber\": \"<integer>\",\r\n  \"fundId\": \"<integer>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/Details",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"Details"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "List",
+							"item": [
+								{
+									"name": "/v1/Funds/List",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"accountNumber\": \"<integer>\"\r\n}\r\n",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment//v1/Funds/List",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"",
+												"v1",
+												"Funds",
+												"List"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "OutstandingOrders",
+							"item": [
+								{
+									"name": "/v1/Funds/OutstandingOrders",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"portfolioNumber\": \"<integer>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/OutstandingOrders",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"OutstandingOrders"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Subscription",
+							"item": [
+								{
+									"name": "/v1/Funds/Subscription",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"accountNumber\": \"<string>\",\r\n  \"fundId\": \"<integer>\",\r\n  \"amount\": \"<integer>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/Subscription",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"Subscription"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "FullRedemption",
+							"item": [
+								{
+									"name": "/v1/Funds/FullRedemption",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"fundId\": \"<integer>\",\r\n  \"accountNumber\": \"<string>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/FullRedemption",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"FullRedemption"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "PartialRedemption",
+							"item": [
+								{
+									"name": "/v1/Funds/PartialRedemption",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"accountNumber\": \"<string>\",\r\n  \"fundId\": \"<integer>\",\r\n  \"amount\": \"<integer>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/PartialRedemption",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"PartialRedemption"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "History",
+							"item": [
+								{
+									"name": "/v1/Funds/History",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"portfolioNumber\": \"<integer>\",\r\n  \"typeId\": \"<integer>\",\r\n  \"fromDate\": \"<DateTime>\",\r\n  \"toDate\": \"<DateTime>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/History",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"History"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Cancel",
+							"item": [
+								{
+									"name": "/v1/Funds/Cancel",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"orderNumber\": \"<integer>\",\r\n  \"portfolioNumber\": \"<integer>\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{Api_BaseURL}}/investment/v1/Funds/Cancel",
+											"host": [
+												"{{Api_BaseURL}}"
+											],
+											"path": [
+												"investment",
+												"v1",
+												"Funds",
+												"Cancel"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Identity Server",
+			"item": [
+				{
+					"name": "/auth/connect/token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"authToken\", jsonData.access_token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "client_id",
+									"value": "{{client_id}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "{{client_secret}}",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{Auth_BaseURL}}/auth/connect/token",
+							"host": [
+								"{{Auth_BaseURL}}"
+							],
+							"path": [
+								"auth",
+								"connect",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "oauth2",
+		"oauth2": [
+			{
+				"key": "accessTokenUrl",
+				"value": "{{Auth_BaseURL}}/auth/connect/token",
+				"type": "string"
+			},
+			{
+				"key": "tokenType",
+				"value": "Bearer",
+				"type": "string"
+			},
+			{
+				"key": "accessToken",
+				"value": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjBERkY2MUIyMDk2NTY4QkMzRjJCQkM3NkQzQTlEMUQ0IiwidHlwIjoiYXQrand0In0.eyJuYmYiOjE3NDIyMTQ1NTcsImV4cCI6MTc0MjIxODE1NywiaXNzIjoiaHR0cHM6Ly9ub3ZhLmRlcmF5YWguY29tIiwiY2xpZW50X2lkIjoiQWxwYWNhIiwianRpIjoiNDBGMURBQUIwNzUyRDU2NzM2NDZBNzM0N0IxREIxRDIiLCJpYXQiOjE3NDIyMTQ1NTcsInNjb3BlIjpbIkFjY291bnRzIiwiQ2xpZW50cyIsIkNsaWVudHMuT25ib2FyZGluZyIsIk9yZGVycyJdfQ.gDLy9tgVezczR_eCEfOxRIRdWTHDsGs8t_cB-KUr2XrZkR9-srjIC1xZ-mDjNNB5aveydsceRDgAD94JSrcaOzCN1p0vgOuSN8khQ3Ao_ApuTlSPbBagwiJZvGMrM_z8f6WGqhSENJFS9x3PXcgJDJ-DewMCSwX5ymmzRXvtK_tEGLLvPXm1ozOgkusTDxC3P8XJi0n4bXefSO29unD_nEh-tdmLR60TzFw5JkIM2D7oGtP4ZYJTneFoTofE9HWzdLIyFKhtWODv8A6-3ZeiZZG4XviFQ8Tq24TfjE_-sxFckZ2AIib3VCGQ8MtpxGGYthmzKlS_xZiz6ehACtNuOw",
+				"type": "string"
+			},
+			{
+				"key": "scope",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "client_authentication",
+				"value": "body",
+				"type": "string"
+			},
+			{
+				"key": "clientSecret",
+				"value": "{{client_secret}}",
+				"type": "string"
+			},
+			{
+				"key": "clientId",
+				"value": "{{client_id}}",
+				"type": "string"
+			},
+			{
+				"key": "grant_type",
+				"value": "client_credentials",
+				"type": "string"
+			},
+			{
+				"key": "addTokenTo",
+				"value": "header",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
 }
